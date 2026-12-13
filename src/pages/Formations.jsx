@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   X,
   ArrowRight,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles,
+  MessageSquare
 } from 'lucide-react';
 
 function Formations() {
@@ -187,6 +189,20 @@ function Formations() {
           </div>
         </div>
       )}
+
+      {/* CTA */}
+      <section id="cta-final-section" className="relative overflow-hidden bg-slate-900 py-16 text-white md:py-20">
+        <div className="pointer-events-none absolute inset-0 opacity-10"><div className="absolute right-1/4 top-0 h-96 w-96 rounded-full bg-blue-500 blur-3xl"/><div className="absolute bottom-0 left-1/4 h-80 w-80 rounded-full bg-indigo-500 blur-3xl"/></div>
+        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-400"><Sparkles className="h-3.5 w-3.5"/><span>Accompagnement d'excellence</span></div>
+          <h2 className="mb-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">Vous avez un projet ? <span className="bg-gradient-to-r from-blue-400 to-indigo-300 bg-clip-text text-transparent">Parlons-en.</span></h2>
+          <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">Expliquez-nous votre besoin et notre équipe vous accompagnera dans sa réalisation.</p>
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link to="/contact" className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-blue-600 px-8 py-3.5 text-base font-semibold text-white shadow-xl shadow-blue-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:translate-y-0 sm:w-auto"><span>Demander un devis</span><ArrowRight className="h-4 w-4"/></Link>
+            <Link to="/contact" className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-8 py-3.5 text-base font-semibold text-slate-200 transition-all duration-200 hover:bg-slate-700 hover:text-white sm:w-auto"><MessageSquare className="h-4 w-4 text-slate-400"/><span>Nous contacter</span></Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

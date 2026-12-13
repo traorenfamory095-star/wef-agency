@@ -25,7 +25,7 @@ const FormationsData = [
     level: 'Débutant à Intermédiaire',
     duration: '36 heures (6 semaines)',
     price: '100 000 FC',
-    image: '/res.jpeg',
+    image: '/anglais.jpeg',
     prerequisites: 'Aucun prérequis requis',
     skillsAcquired: [
       'Expression orale fluide en situation professionnelle',
@@ -61,7 +61,7 @@ const FormationsData = [
     level: 'Débutant',
     duration: '25 heures (3 semaines)',
     price: '80 000 FC',
-    image: '/form.jpeg',
+    image: '/informatique.jpeg',
     prerequisites: 'Aucun prérequis',
     skillsAcquired: [
       'Prise en main et organisation du système Windows',

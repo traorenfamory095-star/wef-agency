@@ -1,36 +1,60 @@
 import { useState } from "react"
-import { Mail, MessageSquareText } from "lucide-react"
+import { Link, useLocation } from "react-router-dom"
+import { Building2, CheckCircle2, Clock3, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck, Sparkles } from "lucide-react"
+import services from "../data/services"
+
+const budgetOptions = ["Moins de 100 000 FC", "100 000 FC à 300 000 FC", "300 000 FC à 1 000 000 FC", "Plus de 1 000 000 FC", "À définir ensemble / Conseil requis"]
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false)
+  const location = useLocation()
+  const [formData, setFormData] = useState(() => ({ fullName: "", email: "", phone: "", service: String(location.state?.serviceId || ""), budget: "", projectDescription: "", message: "" }))
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [errorMsg, setErrorMsg] = useState("")
   const contactEmail = import.meta.env.VITE_CONTACT_EMAIL
+  const contactPhone = import.meta.env.VITE_CONTACT_PHONE
+  const contactWhatsapp = import.meta.env.VITE_CONTACT_WHATSAPP
+  const selectedService = services.find(service => String(service.id) === formData.service)
+
+  function handleChange(event) {
+    setFormData(current => ({ ...current, [event.target.name]: event.target.value }))
+    if (errorMsg) setErrorMsg("")
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const subject = `Demande de ${formData.get("name")}`
-    const body = `Nom : ${formData.get("name")}\nE-mail : ${formData.get("email")}\n\nDemande :\n${formData.get("message")}`
+    if (!formData.fullName || !formData.email || !formData.phone) {
+      setErrorMsg("Veuillez renseigner votre nom, votre adresse e-mail et votre numéro de téléphone.")
+      return
+    }
     if (contactEmail) {
+      const subject = `Demande de devis de ${formData.fullName}`
+      const body = [`Nom : ${formData.fullName}`, `E-mail : ${formData.email}`, `Téléphone : ${formData.phone}`, `Service : ${selectedService?.nom || "À préciser"}`, `Budget : ${formData.budget || "À préciser"}`, "", "Description du projet :", formData.projectDescription, "", "Message complémentaire :", formData.message].join("\n")
       window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       return
     }
-    setSubmitted(true)
+    setIsSubmitted(true)
   }
 
-  return (
-    <main className="mx-auto min-h-[55vh] max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <section className="mx-auto max-w-2xl">
-        <div className="text-center"><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700"><MessageSquareText /></span><p className="mt-4 text-sm font-bold uppercase tracking-widest text-blue-700">Contact</p><h1 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">Parlons de votre projet</h1><p className="mt-3 text-slate-600">Décrivez votre besoin et les prestations qui vous intéressent.</p></div>
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <label className="block text-sm font-semibold text-slate-700">Nom<input required name="name" autoComplete="name" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" /></label>
-          <label className="block text-sm font-semibold text-slate-700">Adresse e-mail<input required type="email" name="email" autoComplete="email" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" /></label>
-          <label className="block text-sm font-semibold text-slate-700">Votre demande<textarea required name="message" rows="5" className="mt-2 w-full resize-y rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100" /></label>
-          <button className="w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800" type="submit">{contactEmail ? "Ouvrir le message" : "Préparer ma demande"}</button>
-          {submitted && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900"><Mail className="mr-2 inline h-4 w-4" />L’envoi n’est pas encore configuré. Ajoutez l’adresse officielle dans la variable <code>VITE_CONTACT_EMAIL</code> pour ouvrir un message prérempli dans le logiciel de messagerie du visiteur.</p>}
-        </form>
-      </section>
-    </main>
-  )
+  return <main className="space-y-16 py-8 sm:py-12">
+    <section className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8"><div className="mx-auto max-w-3xl space-y-4"><span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700"><Sparkles size={14}/> Écoute & réactivité</span><h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Contact & demande de devis</h1><p className="text-base leading-relaxed text-slate-600 sm:text-lg">Parlez-nous de votre projet. Notre équipe étudiera votre demande et vous répondra dans les meilleurs délais.</p></div></section>
+
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="lg:col-span-7"><div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+        {isSubmitted ? <div role="status" className="space-y-5 py-10 text-center"><span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600"><CheckCircle2 size={36}/></span><div><h2 className="text-2xl font-bold text-slate-900">Votre demande est prête</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">Merci {formData.fullName}. Pour activer l’envoi direct par e-mail, configurez l’adresse officielle dans <code>VITE_CONTACT_EMAIL</code>.</p></div><button type="button" onClick={() => setIsSubmitted(false)} className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">Modifier ma demande</button></div> : <><div className="mb-7"><span className="text-xs font-semibold uppercase tracking-wider text-blue-600">Votre projet</span><h2 className="mt-1 text-2xl font-bold text-slate-900">Envoyez-nous votre demande</h2><p className="mt-2 text-sm text-slate-500">Les champs avec un astérisque sont obligatoires.</p></div><form onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2"><label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Nom complet <span className="text-rose-500">*</span><input id="fullName" name="fullName" autoComplete="name" required value={formData.fullName} onChange={handleChange} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" placeholder="Votre nom"/></label><label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Adresse e-mail <span className="text-rose-500">*</span><input id="email" name="email" type="email" autoComplete="email" required value={formData.email} onChange={handleChange} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" placeholder="nom@exemple.com"/></label></div>
+          <div className="grid gap-5 sm:grid-cols-2"><label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Téléphone <span className="text-rose-500">*</span><input id="phone" name="phone" type="tel" autoComplete="tel" required value={formData.phone} onChange={handleChange} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" placeholder="Votre numéro"/></label><label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Prestation souhaitée<select id="service" name="service" value={formData.service} onChange={handleChange} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"><option value="">Choisir une prestation</option>{services.map(service => <option key={service.id} value={service.id}>{service.nom}</option>)}</select></label></div>
+          <label htmlFor="budget" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Budget estimé<select id="budget" name="budget" value={formData.budget} onChange={handleChange} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-700 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"><option value="">Sélectionner une fourchette (facultatif)</option>{budgetOptions.map(option => <option key={option}>{option}</option>)}</select></label>
+          <label htmlFor="projectDescription" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Description du projet<textarea id="projectDescription" name="projectDescription" rows="3" value={formData.projectDescription} onChange={handleChange} className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" placeholder="Précisez votre besoin, les quantités ou les délais souhaités."/></label>
+          <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-700">Message ou précisions<textarea id="message" name="message" rows="2" value={formData.message} onChange={handleChange} className="mt-2 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-normal normal-case tracking-normal text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" placeholder="Ajoutez toute information utile."/></label>
+          {errorMsg && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{errorMsg}</p>}
+          <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500"><Send size={16}/> {contactEmail ? "Envoyer ma demande" : "Préparer ma demande"}</button><p className="text-center text-[11px] leading-5 text-slate-400">Vos informations servent uniquement à traiter votre demande.</p>
+        </form></>}</div></div>
+
+      <aside className="space-y-6 lg:col-span-5"><div className="space-y-6 rounded-3xl border border-slate-800 bg-slate-900 p-6 text-white shadow-xl sm:p-8"><div><span className="text-xs font-semibold uppercase tracking-wider text-blue-400">Coordonnées directes</span><h2 className="mt-1 text-2xl font-bold">WEF Agency</h2><p className="mt-1 text-xs text-slate-400">WebIprint_Efocréa Agency</p></div><div className="space-y-3">{contactWhatsapp && <a href={`https://wa.me/${contactWhatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="group flex items-start gap-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 p-3.5 transition hover:border-emerald-500"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400"><MessageCircle size={20}/></span><span><span className="block text-xs font-medium text-slate-400">WhatsApp professionnel</span><span className="mt-1 block text-sm font-bold text-white group-hover:text-emerald-400">Nous écrire sur WhatsApp</span></span></a>}{contactEmail && <a href={`mailto:${contactEmail}`} className="group flex items-start gap-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 p-3.5 transition hover:border-blue-500"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400"><Mail size={20}/></span><span><span className="block text-xs font-medium text-slate-400">E-mail</span><span className="mt-1 block text-sm font-bold text-white group-hover:text-blue-300">{contactEmail}</span></span></a>}{contactPhone && <a href={`tel:${contactPhone.replace(/\s+/g, "")}`} className="group flex items-start gap-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 p-3.5 transition hover:border-blue-500"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400"><Phone size={20}/></span><span><span className="block text-xs font-medium text-slate-400">Téléphone</span><span className="mt-1 block text-sm font-bold text-white group-hover:text-blue-300">{contactPhone}</span></span></a>}<div className="flex items-start gap-3.5 rounded-2xl border border-slate-700 bg-slate-800/80 p-3.5"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-400"><MapPin size={20}/></span><span><span className="block text-xs font-medium text-slate-400">Localisation</span><span className="mt-1 block text-sm font-bold text-white">Kinshasa/RDC</span></span></div></div><div className="flex items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs text-slate-400"><span className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-emerald-400"/> Sans engagement</span><span className="flex items-center gap-1.5"><Clock3 size={15} className="text-blue-400"/> Réponse dès que possible</span></div></div>
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"><div className="flex items-center gap-2 border-b border-slate-100 px-6 py-4"><Building2 size={18} className="text-blue-600"/><h3 className="text-sm font-bold text-slate-900">Votre projet commence ici</h3></div><div className="relative flex min-h-44 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 p-6 text-center"><div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-blue-200/50 blur-2xl"/><span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg"><MapPin size={20}/></span><p className="relative mt-3 text-sm font-bold text-slate-800">À votre écoute à Kinshasa</p><p className="relative mt-1 max-w-xs text-xs leading-5 text-slate-500">Contactez-nous pour échanger sur votre besoin et les prochaines étapes.</p></div><div className="p-5 text-xs leading-5 text-slate-500">Besoin d’aide pour choisir une prestation ? <Link to="/services" className="font-semibold text-blue-700 hover:text-blue-900">Consultez notre catalogue.</Link></div></div>
+      </aside>
+    </div></section>
+  </main>
 }
 
 export default Contact

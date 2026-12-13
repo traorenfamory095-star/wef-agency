@@ -355,25 +355,24 @@ Responsable principalement de :
 
 ## 👩🏾‍💻 Collaboratrice
 
-Responsable principalement des pages institutionnelles et des parcours de navigation associés, selon l'architecture de `wef-agency(2)` (React, TypeScript et Vite).
-
 ### Navigation et interface commune
 
-* `src/components/Header.tsx` : navigation entre les pages ;
-* `src/components/Footer.tsx` : pied de page et accès aux informations utiles.
+* Mise en place de la navigation entre les pages avec `src/components/Header.tsx` ;
+* Présentation des liens et informations utiles dans `src/components/Footer.tsx`.
 
-### Pages
+### Pages réalisées
 
-* `src/pages/RealisationsPage.tsx` : présentation des projets et sélection d'un projet ;
-* `src/pages/FormationsPage.tsx` : catalogue des formations ;
-* `src/pages/AboutPage.tsx` : présentation de l'agence et de son équipe ;
-* `src/pages/FaqPage.tsx` : questions fréquentes ;
-* `src/pages/ContactPage.tsx` : contact et demande liée au service choisi.
+* `src/pages/RealisationsPage.tsx` : affichage et filtrage des projets par catégorie ;
+* `src/pages/FormationsPage.tsx` : présentation du catalogue des formations ;
+* `src/pages/AboutPage.tsx` : présentation de l'agence, de ses activités et de son équipe ;
+* `src/pages/FaqPage.tsx` : affichage des questions fréquentes ;
+* `src/pages/ContactPage.tsx` : formulaire de contact, confirmation d'envoi et accès rapide à WhatsApp.
 
-### Réalisations
+### Réalisations et contenus
 
-* `src/components/ProjectDetailModal.tsx` : affichage détaillé d'un projet sélectionné ;
-* `src/data/mockData.ts` : données des projets (`PROJECTS_DATA`) et des formations (`FORMATIONS_DATA`).
+* Sélection d'un projet depuis les pages d'accueil et Réalisations, puis affichage de ses détails dans `src/components/ProjectDetailModal.tsx` ;
+* Intégration des contenus de projets (`PROJECTS_DATA`) et de formations (`FORMATIONS_DATA`) depuis `src/data/mockData.ts` ;
+* Transmission du service sélectionné vers la page Contact pour préremplir la demande.
 ---
 
 # 🤝 Travail commun

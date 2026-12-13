@@ -1,14 +1,10 @@
-function ProjetCard({ project }) {
-  return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {project.image && <img src={project.image} alt={project.title} className="h-52 w-full object-cover" loading="lazy" />}
-      <div className="p-5">
-        {project.category && <p className="text-xs font-bold uppercase tracking-wider text-blue-700">{project.category}</p>}
-        <h2 className="mt-1 text-lg font-bold text-slate-900">{project.title}</h2>
-        {project.description && <p className="mt-2 text-sm leading-6 text-slate-600">{project.description}</p>}
-      </div>
-    </article>
-  )
+import { ArrowRight } from "lucide-react"
+
+function ProjetCard({ project, onSelect }) {
+  return <button type="button" onClick={() => onSelect?.(project)} className="group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <div className="relative h-56 w-full overflow-hidden bg-slate-100">{project.image ? <img src={project.image} alt={project.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy"/> : <div className="h-full bg-gradient-to-br from-slate-900 to-blue-900"/>}<div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"/>{project.category && <span className="absolute left-3 top-3 rounded-full bg-slate-900/90 px-3 py-1 text-xs font-semibold text-white">{project.category}</span>}{project.year && <span className="absolute right-3 top-3 rounded bg-white/90 px-2.5 py-0.5 text-[11px] font-mono text-slate-800">{project.year}</span>}</div>
+    <div className="flex flex-1 flex-col p-6">{project.client && <span className="mb-1 text-xs font-medium uppercase tracking-wider text-slate-400">Client : {project.client}</span>}<h2 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-600">{project.title}</h2>{(project.shortDescription || project.description) && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{project.shortDescription || project.description}</p>}<div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold text-blue-600"><span>Consulter le projet</span><ArrowRight size={16} className="transition-transform group-hover:translate-x-1"/></div></div>
+  </button>
 }
 
 export default ProjetCard
