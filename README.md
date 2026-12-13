@@ -180,9 +180,11 @@ wef-agency/
 │   │   └── services/
 │   │
 │   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
 │   │   ├── Button.jsx
 │   │   ├── ServiceCard.jsx
-│   │   ├── ProjectCard.jsx
+│   │   ├── ProjetCard.jsx
 │   │   └── FormationCard.jsx
 │   │
 │   ├── data/
@@ -353,31 +355,24 @@ Responsable principalement de :
 
 ## 👩🏾‍💻 Resia djonga
 
-Responsable principalement de :
+### Navigation et interface commune
 
-### Navigation globale
+* Mise en place de la navigation entre les pages avec `src/components/Header.tsx` ;
+* Présentation des liens et informations utiles dans `src/components/Footer.tsx`.
 
-* `Header`
-* `Footer`
+### Pages réalisées
 
-### Pages
+* `src/pages/RealisationsPage.tsx` : affichage et filtrage des projets par catégorie ;
+* `src/pages/FormationsPage.tsx` : présentation du catalogue des formations ;
+* `src/pages/AboutPage.tsx` : présentation de l'agence, de ses activités et de son équipe ;
+* `src/pages/FaqPage.tsx` : affichage des questions fréquentes ;
+* `src/pages/ContactPage.tsx` : formulaire de contact, confirmation d'envoi et accès rapide à WhatsApp.
 
-* `Realisations.jsx`
-* `Formations.jsx`
-* `About.jsx`
-* `FAQ.jsx`
-* `Contact.jsx`
+### Réalisations et contenus
 
-### Composants
-
-* `ProjectCard.jsx`
-* `FormationCard.jsx`
-
-### Données
-
-* `projects.js`
-* `formations.js`
-
+* Sélection d'un projet depuis les pages d'accueil et Réalisations, puis affichage de ses détails dans `src/components/ProjectDetailModal.tsx` ;
+* Intégration des contenus de projets (`PROJECTS_DATA`) et de formations (`FORMATIONS_DATA`) depuis `src/data/mockData.ts` ;
+* Transmission du service sélectionné vers la page Contact pour préremplir la demande.
 ---
 
 # 🤝 Travail commun
@@ -754,13 +749,8 @@ Le développement avec Tailwind CSS sera réalisé progressivement après la con
 ## ⏳ À venir
 
 * [ ] Page d'accueil complète
-* [ ] Header
-* [ ] Footer
-* [ ] Réalisations
-* [ ] Formations
-* [ ] À propos
-* [ ] FAQ
-* [ ] Contact
+* [ ] Ajouter les réalisations confirmées et leurs visuels
+* [ ] Connecter le formulaire Contact à un canal officiel de réception
 * [ ] Tests complets
 * [ ] Revue du code
 * [ ] Optimisation
