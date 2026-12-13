@@ -7,9 +7,13 @@ import ServiceDetails from "../pages/ServiceDetails"
 import FAQ from "../pages/FAQ"
 import About from "../pages/About"
 import Contact from "../pages/Contact"
+import Header from "../components/Header"
+import Footer from "../components/Footer"
 
 function AppRoutes() {
   return (
+    <>
+    <Header />
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/services" element={<Services />} />
@@ -17,9 +21,12 @@ function AppRoutes() {
       <Route path="/realisations" element={<Realisations />} />
       <Route path="/formations" element={<Formations />} />
       <Route path="/faq" element={<FAQ />} />
+      <Route path="/a-propos" element={<About />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
     </Routes>
+    <Footer />
+    </>
   )
 }
 

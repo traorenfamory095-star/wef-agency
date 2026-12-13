@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FormationsData } from '../data/formations';
 import { FormationCard } from '../components/FormationCard';
 
@@ -13,7 +14,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 
-function Formations({ onNavigate }) {
+function Formations() {
   const [selectedFormation, setSelectedFormation] = useState(null);
 
   const advantages = [
@@ -174,16 +175,14 @@ function Formations({ onNavigate }) {
                 <span className="text-xl font-black text-slate-900">{selectedFormation.price}</span>
               </div>
 
-              <button
-                onClick={() => {
-                  setSelectedFormation(null);
-                  if (onNavigate) onNavigate('contact', 'formation-renforcement');
-                }}
+              <Link
+                to="/contact"
+                onClick={() => setSelectedFormation(null)}
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <span>S'inscrire / Demander un devis de formation</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -180,9 +180,11 @@ wef-agency/
 │   │   └── services/
 │   │
 │   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
 │   │   ├── Button.jsx
 │   │   ├── ServiceCard.jsx
-│   │   ├── ProjectCard.jsx
+│   │   ├── ProjetCard.jsx
 │   │   └── FormationCard.jsx
 │   │
 │   ├── data/
@@ -353,31 +355,25 @@ Responsable principalement de :
 
 ## 👩🏾‍💻 Collaboratrice
 
-Responsable principalement de :
+Responsable principalement des pages institutionnelles et des parcours de navigation associés, selon l'architecture de `wef-agency(2)` (React, TypeScript et Vite).
 
-### Navigation globale
+### Navigation et interface commune
 
-* `Header`
-* `Footer`
+* `src/components/Header.tsx` : navigation entre les pages ;
+* `src/components/Footer.tsx` : pied de page et accès aux informations utiles.
 
 ### Pages
 
-* `Realisations.jsx`
-* `Formations.jsx`
-* `About.jsx`
-* `FAQ.jsx`
-* `Contact.jsx`
+* `src/pages/RealisationsPage.tsx` : présentation des projets et sélection d'un projet ;
+* `src/pages/FormationsPage.tsx` : catalogue des formations ;
+* `src/pages/AboutPage.tsx` : présentation de l'agence et de son équipe ;
+* `src/pages/FaqPage.tsx` : questions fréquentes ;
+* `src/pages/ContactPage.tsx` : contact et demande liée au service choisi.
 
-### Composants
+### Réalisations
 
-* `ProjectCard.jsx`
-* `FormationCard.jsx`
-
-### Données
-
-* `projects.js`
-* `formations.js`
-
+* `src/components/ProjectDetailModal.tsx` : affichage détaillé d'un projet sélectionné ;
+* `src/data/mockData.ts` : données des projets (`PROJECTS_DATA`) et des formations (`FORMATIONS_DATA`).
 ---
 
 # 🤝 Travail commun
@@ -754,13 +750,8 @@ Le développement avec Tailwind CSS sera réalisé progressivement après la con
 ## ⏳ À venir
 
 * [ ] Page d'accueil complète
-* [ ] Header
-* [ ] Footer
-* [ ] Réalisations
-* [ ] Formations
-* [ ] À propos
-* [ ] FAQ
-* [ ] Contact
+* [ ] Ajouter les réalisations confirmées et leurs visuels
+* [ ] Connecter le formulaire Contact à un canal officiel de réception
 * [ ] Tests complets
 * [ ] Revue du code
 * [ ] Optimisation

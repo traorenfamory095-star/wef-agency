@@ -1,41 +1,26 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
+import { useState } from "react"
+import { ChevronDown, HelpCircle } from "lucide-react"
+
+const faqs = [
+  { question: "Quels services propose WEF Agency ?", answer: "L’agence présente des prestations bureautiques, graphiques, audiovisuelles, numériques, de personnalisation, d’installation et de formation. Consultez la page Services pour le catalogue." },
+  { question: "Où trouver les tarifs ?", answer: "Les tarifs sont indiqués sur les services lorsqu’ils sont disponibles. Pour une prestation sans tarif affiché, contactez WEF Agency afin de demander des précisions." },
+  { question: "Comment consulter les formations ?", answer: "La page Formations rassemble les modules présentés par l’agence. Ouvrez une fiche pour consulter les détails disponibles." },
+  { question: "Comment découvrir les réalisations ?", answer: "Les réalisations seront ajoutées à la galerie au fur et à mesure que les visuels et descriptions seront confirmés par l’équipe." },
+]
 
 function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const faqs = [
-    { question: "Quels sont les prérequis pour suivre vos formations ?", answer: "Aucun prérequis technique n'est exigé pour les programmes débutants, juste de la motivation et un ordinateur." },
-    { question: "Combien de temps prend la réalisation d'un projet web ?", answer: "Cela dépend de sa complexité, généralement entre 2 à 4 semaines pour une application standard." },
-    { question: "Proposez-vous un accompagnement après la formation ?", answer: "Oui, un suivi post-formation et un accès à notre communauté sont inclus." }
-  ];
+  const [openIndex, setOpenIndex] = useState(0)
 
   return (
-    <div className="py-16 px-6 max-w-3xl mx-auto">
-      <div className="text-center mb-12">
-        <HelpCircle className="w-12 h-12 text-indigo-600 mx-auto mb-3" />
-        <h1 className="text-4xl font-extrabold text-gray-900">Foire Aux Questions</h1>
-      </div>
-      <div className="space-y-4">
-        {faqs.map((faq, index) => (
-          <div key={index} className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
-            <button 
-              className="w-full px-6 py-4 text-left font-semibold text-gray-800 flex justify-between items-center focus:outline-none"
-              onClick={() => setOpenIndex(openIndex === index ? null : index)}
-            >
-              <span>{faq.question}</span>
-              {openIndex === index ? <ChevronUp className="w-5 h-5 text-indigo-600" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
-            </button>
-            {openIndex === index && (
-              <div className="px-6 pb-4 text-gray-600 text-sm border-t border-gray-100 pt-3">
-                {faq.answer}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+    <main className="mx-auto min-h-[55vh] max-w-3xl px-4 py-14 sm:px-6">
+      <header className="mb-10 text-center"><HelpCircle className="mx-auto h-11 w-11 text-blue-700" /><p className="mt-4 text-sm font-bold uppercase tracking-widest text-blue-700">Besoin d’aide ?</p><h1 className="mt-2 text-3xl font-black text-slate-900 sm:text-4xl">Foire aux questions</h1><p className="mt-3 text-slate-600">Réponses aux questions fréquentes sur les services présentés.</p></header>
+      <div className="space-y-3">{faqs.map((faq, index) => {
+        const isOpen = openIndex === index
+        const answerId = `faq-answer-${index}`
+        return <section key={faq.question} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><h2><button type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => setOpenIndex(isOpen ? null : index)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-slate-800 hover:text-blue-700"><span>{faq.question}</span><ChevronDown className={`h-5 w-5 shrink-0 text-blue-700 transition-transform ${isOpen ? "rotate-180" : ""}`} /></button></h2>{isOpen && <p id={answerId} className="border-t border-slate-100 px-5 py-4 text-sm leading-6 text-slate-600">{faq.answer}</p>}</section>
+      })}</div>
+    </main>
+  )
 }
 
-export default FAQ;
+export default FAQ
