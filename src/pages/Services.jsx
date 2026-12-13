@@ -63,7 +63,7 @@ function Services() {
         return <article key={service.id} id={"service-card-" + service.id} className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-blue-300 hover:shadow-md">
           <div>
             <div className="relative h-44 overflow-hidden bg-slate-100">
-              {service.image ? <img src={service.image} alt={service.nom} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy"/> : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-blue-900 text-blue-200">{Icon && <Icon size={42}/>}</div>}
+              {service.image ? <img src={service.image} alt={service.nom} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" style={service.id === 31 ? { objectPosition: "center top" } : undefined} loading="lazy"/> : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-blue-900 text-blue-200">{Icon && <Icon size={42}/>}</div>}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"/>
               <span className="absolute left-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white shadow">#{service.id}</span>
               <span className="absolute bottom-3 left-3 rounded-md border border-slate-700/60 bg-slate-900/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">{tariffs.length ? "Tarifs disponibles" : "Tarif à préciser"}</span>
